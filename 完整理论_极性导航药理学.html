@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>完整理论：极性导航药理学</title>
+<style>
+  :root { --bg:#faf9fc; --surface:#fff; --surface2:#f9fafb; --text:#131920; --muted:#656871; --border:#dedee3; --primary:#4200db; --primary-bg:#e8e6ff; --success:#00802f; --success-bg:#e6f5eb; --info:#006ce0; --info-bg:#ebf3fc; --warning:#f2b100; --warning-bg:#fef7e6; --danger:#db0000; --danger-bg:#fceaea; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:26px 30px 36px; background:var(--bg); color:var(--text); font-family:"Amazon Ember","Helvetica Neue","Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  h1 { max-width:1100px; font-size:21px; margin:0 0 6px; }
+  h2 { font-size:15px; margin:32px 0 12px; }
+  h3 { font-size:13px; margin:16px 0 8px; }
+  .sub { max-width:940px; font-size:13px; line-height:1.65; color:var(--muted); margin:0 0 18px; }
+  .disclaimer { margin-bottom:20px; padding:12px 14px; border:1px solid #b3d1f0; border-radius:10px; background:var(--info-bg); color:var(--muted); font-size:12px; line-height:1.6; }
+  .disclaimer b { color:var(--text); }
+  .theory-name { margin-bottom:24px; padding:18px 20px; border:1px solid #b2a8ff; border-radius:10px; background:var(--primary-bg); text-align:center; }
+  .theory-name .tn-main { color:var(--primary); font-size:17px; font-weight:700; }
+  .theory-name .tn-sub { margin-top:4px; color:var(--muted); font-size:11.5px; }
+  .pillar-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 20px; }
+  .pillar { padding:14px 15px; border:2px solid; border-radius:10px; text-align:center; }
+  .pillar.measurable { border-color:#b3d9bf; background:var(--success-bg); }
+  .pillar.attributable { border-color:#b3d1f0; background:var(--info-bg); }
+  .pillar.computable { border-color:#f9dfa3; background:var(--warning-bg); }
+  .pillar .ptitle { margin-bottom:6px; font-size:13px; font-weight:700; }
+  .pillar.measurable .ptitle { color:#00471e; }
+  .pillar.attributable .ptitle { color:#002a66; }
+  .pillar.computable .ptitle { color:#573a00; }
+  .pillar .pdesc { color:var(--muted); font-size:11px; line-height:1.5; }
+  .layer-section { margin-bottom:14px; padding:16px 18px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+  .layer-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .layer-badge { padding:3px 10px; border-radius:8px; color:#fff; font-size:10px; font-weight:700; white-space:nowrap; }
+  .lb-measurable { background:var(--success); }
+  .lb-attributable { background:var(--info); }
+  .lb-computable { background:var(--warning); color:#000; }
+  .layer-title { font-size:13.5px; font-weight:700; }
+  .status-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .spill { padding:2px 8px; border-radius:8px; font-size:10px; font-weight:700; white-space:nowrap; }
+  .sp-verified { background:var(--success-bg); color:#00471e; }
+  .sp-self { background:var(--info-bg); color:#002a66; }
+  .sp-spec { background:var(--danger-bg); color:#700000; }
+  .component-list { color:var(--muted); font-size:12.5px; line-height:1.75; }
+  .component-list b { color:var(--text); }
+  .component-list .tag { display:inline-block; margin-right:4px; padding:1px 6px; border-radius:6px; font-size:10px; font-weight:700; }
+  .tag-v { background:var(--success-bg); color:#00471e; }
+  .tag-s { background:var(--warning-bg); color:#573a00; }
+  .scope-constraint { margin-top:10px; padding:10px 12px; border-left:3px solid var(--danger); border-radius:6px; background:var(--danger-bg); color:#700000; font-size:11.5px; line-height:1.6; }
+  .scope-constraint b { color:var(--text); }
+  .battery-table-wrap { overflow-x:auto; margin-top:12px; }
+  table.battery { width:100%; min-width:820px; border-collapse:collapse; font-size:12px; }
+  table.battery th { padding:8px 12px; border-bottom:2px solid var(--border); background:var(--surface2); color:var(--muted); text-align:left; font-weight:500; }
+  table.battery td { padding:8px 12px; border-bottom:1px solid #f0f0f3; color:var(--text); vertical-align:top; line-height:1.5; }
+  .roadmap-flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin-top:10px; }
+  .roadmap-step { flex:1 1 150px; min-width:140px; padding:11px 13px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+  .roadmap-step .rs-num { color:var(--muted); font-family:"SF Mono",Consolas,monospace; font-size:10px; }
+  .roadmap-step .rs-label { margin:3px 0 4px; font-size:12px; font-weight:600; }
+  .roadmap-step .rs-desc { color:var(--muted); font-size:11px; line-height:1.5; }
+  .roadmap-arrow { display:flex; flex:0 0 14px; align-items:center; justify-content:center; color:var(--muted); font-size:13px; }
+  .final-verdict { margin-top:24px; padding:18px 20px; border:2px solid var(--primary); border-radius:10px; background:var(--primary-bg); }
+  .final-verdict .fvtitle { margin-bottom:10px; color:var(--primary); font-size:14px; font-weight:700; }
+  .final-verdict .fvdesc { color:var(--text); font-size:12.5px; line-height:1.75; }
+  .src { margin-top:26px; color:var(--muted); font-size:11px; line-height:1.6; }
+  @media (max-width:760px) { body{padding:20px 16px 30px;} .pillar-grid{grid-template-columns:1fr;} .roadmap-flow{flex-direction:column;} .roadmap-arrow{justify-content:flex-start; transform:rotate(90deg);} }
+</style>
+</head>
+<body>
+<h1>完整理论构建：极性导航药理学（Polarity-Navigation Pharmacology）—— 一个可测量、可归属、可计算的机制形态</h1>
+<p class="sub">这是对七轮递进核验的最终整合——不是重复此前每一页的内容，而是把所有已验证的构件（真实的分子机制、真实的统计方法、真实的数学结构）按用户要求的三个维度重新组装成一套完整理论，同时如实保留每个构件各自的证据等级，不把推演伪装成结论。</p>
+<div class="disclaimer"><b>说明</b>：本页是对一套理论假说的结构化整合，基于七轮独立文献核查的结果。不对任何具体干预措施的临床有效性做判断，不构成医疗建议。理论中标注为“本框架推演”的部分尚未经过独立实验验证。</div>
+<div class="theory-name"><div class="tn-main">极性导航药理学 · 完整理论形态 v1.0</div><div class="tn-sub">一套描述“同一分子输入如何在不同组织/亚型情境下产生不同方向性表型输出”的机制框架</div></div>
+<h2>理论的三个支柱（用户指定的构建维度）</h2>
+<div class="pillar-grid">
+  <div class="pillar measurable"><div class="ptitle">可测量 Measurable</div><div class="pdesc">每个核心主张都对应至少一个已存在的、可在真实数据上运行的统计/实验检验，不依赖主观判断</div></div>
+  <div class="pillar attributable"><div class="ptitle">可归属 Attributable</div><div class="pdesc">每个效应都能追溯到具体的分子身份（特定HDAC亚型、特定组织/细胞类型），不停留在“某种机制”这类占位表述</div></div>
+  <div class="pillar computable"><div class="ptitle">可计算 Computable</div><div class="pdesc">理论的核心结构（纤维/商空间、损失函数）能被写成具体的数学对象，原则上可编程实现</div></div>
+</div>
+<h2>理论主体：五层机制，逐层标注证据状态</h2>
+<div class="layer-section">
+  <div class="layer-head"><span class="layer-badge lb-attributable">起点 · 可归属</span><span class="layer-title">L0 输入层：低生物利用度成分 → 菌群代谢 → SCFA</span></div>
+  <div class="status-row"><span class="spill sp-verified">已独立验证</span></div>
+  <div class="component-list">复方中的苷类、多糖等低生物利用度成分，经肠道菌群发酵代谢生成短链脂肪酸（SCFA，主要为乙酸、丙酸、丁酸）。<b>具体分子身份已明确</b>：不再是“菌群-代谢”这类占位符，而是可以质谱定量的具体代谢物。</div>
+</div>
+<div class="layer-section">
+  <div class="layer-head"><span class="layer-badge lb-attributable">分子阻尼器 · 可归属</span><span class="layer-title">L1 分子阻尼层：HDAC（按亚型区分）+ Smad7 / SOCS / PTEN</span></div>
+  <div class="status-row"><span class="spill sp-verified">HDAC抑制机制已验证</span><span class="spill sp-verified">Smad7-HDAC互作已验证</span><span class="spill sp-self">SOCS/PTEN轴为结构类比，待验证</span></div>
+  <div class="component-list"><span class="tag tag-v">验证</span>SCFA抑制Class I/II HDAC，这是广谱、强支撑的机制。<br><span class="tag tag-v">验证</span>HDAC去乙酰化降低Smad7稳定性（2005年JBC直接生化证据）；HDAC5敲低提高Smad7、降低pSmad2/3（2022年瘢痕研究，端到端验证，但模型是纤维化而非免疫细胞）。<br><span class="tag tag-s">推演</span>SOCS、PTEN作为负反馈阻尼器的角色本身已验证，但“受同一套HDAC机制调控”这一点目前只是基于数学结构相似性的外推，没有直接实验证据连接HDAC与SOCS/PTEN的乙酰化状态。</div>
+  <div class="scope-constraint"><b>强制性约束（已验证）</b>：本层的所有机制必须<b>逐HDAC亚型、逐组织</b>分别声明——Class I/IIa/IIb/III功能不同，同一抑制剂在不同组织可能产生相反效果，不能跨组织/跨亚型外推。这是整套理论里证据最扎实的一条限制，所有下游主张都必须服从它。</div>
+</div>
+<div class="layer-section">
+  <div class="layer-head"><span class="layer-badge lb-computable">数学结构 · 可计算</span><span class="layer-title">L2 拓扑结构层：活性-阻尼拓扑（纤维化/商结构的具体化）</span></div>
+  <div class="status-row"><span class="spill sp-self">地基真实，具体映射待形式化</span></div>
+  <div class="component-list">借用图纤维化对称性的数学语言：<b>底空间的点 = 具体分子身份（已在L0/L1具体化）</b>；<b>纤维的坐标 = 该分子在特定组织/亚型情境下的信号模式（由L1的HDAC/Smad7/SOCS/PTEN状态决定）</b>。“活性-阻尼拓扑”指的是这组阻尼器组合状态构成的联合配置空间——这是此前被标记为“隐喻层面”的概念，现在有了具体锚定对象，但“截面”的完整数学刻画（局部一致性约束的具体形式）仍需要后续工作完成。</div>
+</div>
+<div class="layer-section">
+  <div class="layer-head"><span class="layer-badge lb-measurable">表型输出 · 可测量</span><span class="layer-title">L3 表型输出层：Th17/Treg表型 + 细胞因子谱读数</span></div>
+  <div class="status-row"><span class="spill sp-verified">已独立验证</span></div>
+  <div class="component-list">Th17/Treg平衡作为自身免疫与炎症的核心可测量表型，细胞因子谱（IL-17、IL-10等）作为标准免疫学读数——这是整套理论里基础最扎实的一层，方法成熟、跨多个疾病模型重复验证。</div>
+</div>
+<div class="layer-section">
+  <div class="layer-head"><span class="layer-badge lb-measurable">判据电池 · 可测量</span><span class="layer-title">L4 证伪层：三条可证伪判据（等幅异向/极性领先/互信息解离）</span></div>
+  <div class="status-row"><span class="spill sp-verified">三个统计方法均已独立存在</span></div>
+  <div class="battery-table-wrap"><table class="battery"><thead><tr><th>判据</th><th>对应的现成统计方法</th><th>支持“拓扑重排”的结果</th></tr></thead><tbody><tr><td><b>等幅异向</b></td><td>Gail-Simon定性交互作用检验</td><td>检验显著，确认方向真正相反（质的交互），而非只是幅度不同</td></tr><tr><td><b>极性领先</b></td><td>领先-滞后分析（lead-lag analysis）</td><td>节点间存���稳定、可重复的领先顺序</td></tr><tr><td><b>互信息解离</b></td><td>条件互信息网络生物标志物方法</td><td>在特定阈值存在清晰的关联断裂点</td></tr></tbody></table></div>
+  <div class="scope-constraint"><b>运行约束（继承自L1的组织/亚型限制）</b>：这三项检验必须以“组织×HDAC亚型”为最小运行单元分别执行，不能对混合数据笼统运行后得出跨组织结论。</div>
+</div>
+<div class="layer-section">
+  <div class="layer-head"><span class="layer-badge lb-computable">AI实现层 · 可计算</span><span class="layer-title">L5 计算实现层：方向性损失函数</span></div>
+  <div class="status-row"><span class="spill sp-self">工程逻辑合理，尚无具体实现</span></div>
+  <div class="component-list">在标准预测损失之外，加入“预测方向（通过L4判据得出）与扰动实验观测方向之间的差异”作为惩罚项，逼迫模型学习方向性结构而非收敛到更简单的冗余方案。这是对已验证发现（只优化标量误差的模型没有动力学习因果方向）的工程翻译，逻辑站得住，但具体数学形式和在真实数据上的验证都还没有发生。</div>
+</div>
+<h2>把整套理论转成可执行的研究路线图</h2>
+<div class="roadmap-flow">
+  <div class="roadmap-step"><div class="rs-num">01</div><div class="rs-label">锁定单一组织+单一HDAC亚型</div><div class="rs-desc">遵循L1的强制约束，先选定一个具体情境（如结肠免疫细胞+Class I HDAC），不同时处理多个组织。</div></div><div class="roadmap-arrow">→</div>
+  <div class="roadmap-step"><div class="rs-num">02</div><div class="rs-label">时间分辨采样</div><div class="rs-desc">对HDAC活性、Smad7稳定性、SOCS/PTEN状态、下游表型做高频时间序列采样，为L4判据提供原始数据。</div></div><div class="roadmap-arrow">→</div>
+  <div class="roadmap-step"><div class="rs-num">03</div><div class="rs-label">运行判据电池</div><div class="rs-desc">对该组织×亚型组合运行三条判据，判断是否支持“拓扑重排”而非“冗余节点”这个更简单的竞争假说。</div></div><div class="roadmap-arrow">→</div>
+  <div class="roadmap-step"><div class="rs-num">04</div><div class="rs-label">主动扰动确认因果方向</div><div class="rs-desc">叠加特异性阻断实验（抑制剂/敲低），打破可能存在的反馈环路，确立真实因果而非虚假方向性。</div></div><div class="roadmap-arrow">→</div>
+  <div class="roadmap-step"><div class="rs-num">05</div><div class="rs-label">跨组织/亚型重复</div><div class="rs-desc">只有当多个独立组织×亚型组合都支持同一结论，才能谨慎地讨论“一般性机制”，而非在第一个组织得出结论后就外推。</div></div>
+</div>
+<div class="final-verdict"><div class="fvtitle">最终定位：这是一套结构完整、内部自洽、部分构件已被独立验证的研究假说——不是已证实的理论</div><div class="fvdesc">经过七轮核查，“极性导航药理学”具备了用户要求的三个属性：<b>可测量</b>（三条判据对应现成的统计检验）、<b>可归属</b>（每个效应能追溯到具体分子和具体组织/亚型，不再是占位符）、<b>可计算</b>（拓扑结构和损失函数的雏形已经可以用具体数学语���描述）。<br><br>但这不等于理论已被证实。整套理论最终仍然是<b>七个已独立验证的真实机制/方法，按一套新的组织逻辑拼接而成的假说</b>——拼接的逻辑本身（SOCS/PTEN与HDAC共享调控、四个阻尼器协同决定拓扑、判据电池能可靠区分两个竞争假说）尚未被任何单一研究端到端验证过。<b>这正是“可证伪”这个词的真正含义：理论现在足够具体，具体到真的可以被实验推翻了——这本身就是比“听起来很有道理”更高的标准，也是七轮分析里唯一真正重要的进展。</b></div></div>
+<p class="src">数据来源：本页整合了此前七轮独立核验所依据的全部文献，涵盖SCFA/HDAC免疫调节机制、Smad7-HDAC分子互作、SOCS/PTEN负反馈调控、图纤维化对称性与吸引子景观理论、Gail-Simon交互检验/领先-滞后分析/条件互信息方法、HDAC亚型及组织特异性研究等公开发表文献，核实截至2026年12月2日。理论的整体组织结构、五层划分方式及研究路线图为本次对话的原创综合，各层具体机制的证据等级已逐一标注，不代表整套理论已被证实。</p>
+</body>
+</html>
